@@ -1,18 +1,52 @@
 # FaceAuth
 
-FaceAuth is a Facial Authentication Application built with FastAPI and DeepFace. It enables users to perform real-time facial recognition and verification.
+FaceAuth is a Full-Stack Facial Authentication Application that integrates advanced AI face recognition, a robust backend API, and a frontend interface. It enables users to perform real-time facial recognition and verification.
 
-## Tech Stack
-- **Backend Framework**: FastAPI
-- **Facial Recognition Engine**: DeepFace, RetinaFace
+## 🏗️ Project Architecture
+
+This project is structured to combine three distinct layers into one cohesive repository:
+
+### 1. 🧠 AI / Machine Learning Portion
+Handles the core facial recognition logic, image processing, and liveness detection.
+- **Engine**: DeepFace, RetinaFace
 - **Computer Vision**: OpenCV (`opencv-python`)
-- **Machine Learning / Deep Learning**: TensorFlow, NumPy
+- **Machine Learning**: TensorFlow, NumPy
+- **Location**: `app/recognition.py`, `app/datapipeline.py`, `app/liveness.py`, `models/`
 
-## Getting Started
+### 2. ⚙️ Backend Portion
+Serves the AI models through a fast, asynchronous RESTful API.
+- **Framework**: FastAPI
+- **Web Server**: Uvicorn
+- **Location**: `app/main.py`
+
+### 3. 🖥️ Frontend Portion
+Provides the user interface to interact with the backend API.
+- **Tech Stack**: HTML, CSS, Vanilla JavaScript
+- **Location**: `app/static/` (and templates if applicable)
+
+## 📁 Repository Structure
+```text
+FaceAuth/
+│
+├── app/                  # Main Application Code
+│   ├── main.py           # Backend: FastAPI Entry Point
+│   ├── recognition.py    # AI: Face Recognition Logic
+│   ├── datapipeline.py   # AI: Data processing & embedding logic
+│   ├── liveness.py       # AI: Anti-spoofing/Liveness detection
+│   └── static/           # Frontend: CSS, JS, and HTML files
+│
+├── models/               # AI: Pre-trained model weights
+├── embeddings/           # AI: Stored vector embeddings for faces
+├── webcam_verify.py      # Standalone testing script for local webcam
+├── requirements.txt      # Project dependencies
+└── README.md
+```
+
+## 🚀 Getting Started
 
 ### Prerequisites
 - Python 3.10 or higher
-- A working webcam for real-time local verification (`webcam_verify.py`)
+- A working webcam for real-time local verification
 
 ### Installation
 
@@ -34,23 +68,25 @@ FaceAuth is a Facial Authentication Application built with FastAPI and DeepFace.
    pip install -r requirements.txt
    ```
 
-4. Create a `.env` file in the root directory and configure any necessary environment variables (if applicable).
+4. Create a `.env` file in the root directory and configure any necessary environment variables.
 
 ### Usage
 
-- **Run the Webcam Verification:**
-  To launch the standalone webcam verification script:
-  ```bash
-  python webcam_verify.py
-  ```
+**1. Run the Full-Stack Application:**
+To launch the FastAPI backend and serve the frontend web interface:
+```bash
+uvicorn app.main:app --reload
+```
+Once running, open your browser and navigate to `http://localhost:8000` to interact with the web interface. You can view the API documentation at `http://localhost:8000/docs`.
 
-- **Run the Backend API:**
-  Assuming your main FastAPI app is in `app/`, you can start the development server using:
-  ```bash
-  uvicorn app.main:app --reload
-  ```
+**2. Run the Local AI Testing Script:**
+To launch the standalone AI testing script using your local webcam:
+```bash
+python webcam_verify.py
+```
 
-## Features
-- Fast and reliable facial verification capabilities.
-- Backend API structure ready for scaling or frontend integration.
-- Local standalone webcam script for quick testing and demonstration.
+## ✨ Features
+- **Integrated Full-Stack Design**: Seamlessly connects a frontend UI with a powerful AI backend.
+- **Advanced AI**: Fast and reliable facial verification using DeepFace.
+- **Scalable Backend**: Built on FastAPI for high performance and easy scaling.
+- **Local Testing**: Standalone webcam script for quick algorithm testing.
