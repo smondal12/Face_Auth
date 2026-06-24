@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceAuth - Multi-Factor Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Login Form Card -->
+    <div class="card">
+      <div class="header">
+        <h1>FaceAuth Login</h1>
+        <p>Multi-Factor Authentication System</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="form-control" required placeholder="e.g. user1">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" required placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn" id="loginBtn">Authenticate & Verify Face</button>
+      </form>
+
+      <div id="alertBox" class="alert"></div>
+    </div>
+
+    <!-- Webcam Card -->
+    <div class="card">
+      <div class="header">
+        <h1>Live Face Scan</h1>
+        <p>Please position your face in the center</p>
+      </div>
+
+      <div class="webcam-container">
+        <video id="webcam" autoplay playsinline></video>
+        <div class="webcam-overlay"></div>
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('webcam');
+    const canvas = document.getElementById('canvas');
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const alertBox = document.getElementById('alertBox');
+
+    // Initialize Webcam
+    async function startWebcam() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+      } catch (err) {
+        console.error("Error accessing webcam: ", err);
+        showAlert("Camera access denied or unavailable. Please enable permissions.", "error");
+      }
+    }
+
+    startWebcam();
+
+    function showAlert(msg, type) {
+      alertBox.className = `alert ${type}`;
+      alertBox.innerText = msg;
+    }
+
+    // Capture frame from video and return as a Blob
+    function captureFrame() {
+      return new Promise((resolve) => {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // Convert to jpeg blob
+        canvas.toBlob((blob) => {
+          resolve(blob);
+        }, 'image/jpeg', 0.95);
+      });
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      loginBtn.disabled = true;
+      loginBtn.innerText = "Verifying...";
+      showAlert("Scanning face and verifying credentials...", "info");
+
+      try {
+        const imageBlob = await captureFrame();
+        
+        if (!imageBlob) {
+          showAlert("Could not capture image from webcam.", "error");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("username", username);
+        formData.append("password", password);
+        formData.append("image", imageBlob, "webcam_capture.jpg");
+
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.status === "success") {
+          showAlert(`Welcome, ${username}! Face match successful.`, "success");
+        } else {
+          showAlert(data.message || "Access Denied.", "error");
+        }
+      } catch (err) {
+        console.error(err);
+        showAlert("Server error occurred.", "error");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerText = "Authenticate & Verify Face";
+      }
+    });
+  </script>
+</body>
+</html>

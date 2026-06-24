@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-06-22T23:40:53.297452",
+  "elapsed_seconds": 132.6,
+  "profiles": {
+    "profile1": {
+      "images_found": 66,
+      "images_resized": 66,
+      "embeddings_extracted": 66,
+      "embeddings_failed": 0,
+      "failed_filenames": [],
+      "registered": true,
+      "num_source_embeddings": 66
+    },
+    "profile2": {
+      "images_found": 21,
+      "images_resized": 21,
+      "embeddings_extracted": 21,
+      "embeddings_failed": 0,
+      "failed_filenames": [],
+      "registered": true,
+      "num_source_embeddings": 21
+    },
+    "profile3": {
+      "images_found": 100,
+      "images_resized": 100,
+      "embeddings_extracted": 100,
+      "embeddings_failed": 0,
+      "failed_filenames": [],
+      "registered": true,
+      "num_source_embeddings": 100
+    }
+  }
+}

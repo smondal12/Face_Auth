@@ -1,0 +1,23 @@
+# Environments
+.env
+venv/
+env/
+
+# IDEs and Editors
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and output directories (uncomment to ignore)
+# embeddings/
+# outputs/
+# processed/
+# profile1/
+# profile2/
+# profile3/
+# test_images/
+# img.png

@@ -1,0 +1,14 @@
+{
+  "user1": {
+    "password": "password123",
+    "profile_id": "profile1"
+  },
+  "user2": {
+    "password": "password456",
+    "profile_id": "profile2"
+  },
+  "user3": {
+    "password": "password789",
+    "profile_id": "profile3"
+  }
+}
