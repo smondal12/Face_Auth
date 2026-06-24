@@ -1,0 +1,469 @@
+/* ==========================
+   GLOBAL
+========================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Segoe UI",sans-serif;
+}
+
+.dashboard{
+  min-height:100vh;
+  display:flex;
+  transition:all .3s ease;
+}
+
+/* ==========================
+   DARK MODE
+========================== */
+
+.dark-mode{
+  background:#0f1117;
+  color:#ffffff;
+}
+
+.dark-mode .sidebar{
+  background:#0a0c11;
+}
+
+.dark-mode .card,
+.dark-mode .user-card,
+.dark-mode .history-card,
+.dark-mode .wallet-card,
+.dark-mode .notification-card{
+  background:#171a21;
+  color:white;
+}
+
+.dark-mode table th{
+  background:#222733;
+}
+
+.dark-mode table td{
+  border-bottom:1px solid #2c3444;
+}
+
+.dark-mode .search-box{
+  background:#171a21;
+  color:white;
+}
+
+/* ==========================
+   LIGHT MODE
+========================== */
+
+.light-mode{
+  background:#f5f7fb;
+  color:#111827;
+}
+
+.light-mode .sidebar{
+  background:white;
+  border-right:1px solid #ddd;
+}
+
+.light-mode .card,
+.light-mode .user-card,
+.light-mode .history-card,
+.light-mode .wallet-card,
+.light-mode .notification-card{
+  background:white;
+  color:#111827;
+}
+
+.light-mode table th{
+  background:#f3f4f6;
+}
+
+.light-mode .search-box{
+  background:white;
+  color:black;
+  border:1px solid #ddd;
+}
+
+.light-mode .sidebar a,
+.light-mode .sidebar li{
+  color:#111827;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+  width:260px;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding:25px;
+  border-right:1px solid #202633;
+}
+
+.sidebar-top{
+  flex:1;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.logo{
+  margin-bottom:30px;
+}
+
+.logo h2{
+  color:#22c55e;
+  font-size:28px;
+}
+
+.menu{
+  list-style:none;
+}
+
+.menu li{
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.menu li:hover{
+  background:#1f2937;
+}
+
+.menu li a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.active{
+  background:#22c55e;
+  color:white;
+}
+
+.preferences{
+  margin-top: 30px;
+}
+
+.preferences h4{
+  margin-bottom:30px;
+}
+
+.theme-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.preferences p{
+  margin-bottom:20px;
+  cursor:pointer;
+}
+
+/* ==========================
+   SWITCH
+========================== */
+
+.switch{
+  position:relative;
+  display:inline-block;
+  width:50px;
+  height:25px;
+}
+
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.slider{
+  position:absolute;
+  cursor:pointer;
+  inset:0;
+  background:#777;
+  transition:.3s;
+  border-radius:25px;
+}
+
+.slider:before{
+  position:absolute;
+  content:"";
+  height:18px;
+  width:18px;
+  left:4px;
+  bottom:3.5px;
+  background:white;
+  transition:.3s;
+  border-radius:50%;
+}
+
+input:checked + .slider{
+  background:#22c55e;
+}
+
+input:checked + .slider:before{
+  transform:translateX(24px);
+}
+
+/* ==========================
+   LOGOUT BUTTON
+========================== */
+
+.logout-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#ef4444;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.logout-btn:hover{
+  background:#dc2626;
+}
+
+/* ==========================
+   PROFILE FOOTER
+========================== */
+
+.profile-footer{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+
+.profile-footer img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.profile-footer h5{
+  font-size:15px;
+}
+
+.profile-footer small{
+  opacity:.7;
+}
+
+/* ==========================
+   MAIN CONTENT
+========================== */
+
+.main-content{
+  flex:1;
+  padding:30px;
+}
+
+.top-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.top-header h1{
+  font-size:34px;
+}
+
+.search-box{
+  width:280px;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+}
+
+/* ==========================
+   SUMMARY CARDS
+========================== */
+
+.summary-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.card h3{
+  opacity:.8;
+  margin-bottom:10px;
+}
+
+.card h2{
+  color:#22c55e;
+  font-size:28px;
+}
+
+/* ==========================
+   USER CARD
+========================== */
+
+.user-card{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin-top:25px;
+  padding:25px;
+  border-radius:20px;
+}
+
+.user-card img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.user-card p{
+  margin-top:5px;
+}
+
+/* ==========================
+   HISTORY CARD
+========================== */
+
+.history-card{
+  margin-top:25px;
+  padding:25px;
+  border-radius:20px;
+}
+
+.history-card h2{
+  margin-bottom:20px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+table th{
+  padding:15px;
+  text-align:left;
+}
+
+table td{
+  padding:15px;
+}
+
+.success{
+  color:#22c55e;
+  font-weight:bold;
+}
+
+/* ==========================
+   RIGHT PANEL
+========================== */
+
+.wallet-panel{
+  width:320px;
+  padding:25px;
+  border-left:1px solid #202633;
+}
+
+.wallet-card{
+  padding:25px;
+  border-radius:25px;
+  background:linear-gradient(
+    135deg,
+    #1abc9c,
+    #2563eb
+  );
+  color:white;
+  margin-bottom:25px;
+}
+
+.wallet-card h1{
+  margin:20px 0;
+  font-size:32px;
+}
+
+.notification-card{
+  padding:25px;
+  border-radius:20px;
+}
+
+.notification-card h2{
+  margin-bottom:15px;
+}
+
+.notification-card ul{
+  list-style:none;
+}
+
+.notification-card li{
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:10px;
+  background:rgba(255,255,255,.05);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:1200px){
+
+  .wallet-panel{
+    display:none;
+  }
+
+  .summary-cards{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:900px){
+
+  .sidebar{
+    display:none;
+  }
+
+  .summary-cards{
+    grid-template-columns:1fr;
+  }
+
+  .top-header{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .search-box{
+    width:100%;
+  }
+}
+
+@media(max-width:600px){
+
+  .main-content{
+    padding:15px;
+  }
+
+  .top-header h1{
+    font-size:24px;
+  }
+
+  .user-card{
+    flex-direction:column;
+    text-align:center;
+  }
+}

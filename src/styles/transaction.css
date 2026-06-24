@@ -1,0 +1,119 @@
+.transaction-page{
+  min-height:100vh;
+  background:#07122e;
+  color:white;
+  padding:30px;
+}
+
+.transaction-header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.transaction-header h1{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.transaction-header p{
+  color:#b8c0d4;
+}
+
+.transaction-container{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:25px;
+}
+
+.transfer-card,
+.camera-card{
+  background:#1a2743;
+  padding:30px;
+  border-radius:20px;
+}
+
+.transfer-card h2,
+.camera-card h2{
+  margin-bottom:25px;
+}
+
+.transfer-card input{
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:10px;
+  background:#0f1b34;
+  color:white;
+  font-size:15px;
+}
+
+.otp-btn,
+.verify-btn,
+.transfer-btn,
+.camera-btn,
+.capture-btn{
+  width:100%;
+  border:none;
+  padding:14px;
+  margin-top:10px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.otp-btn{
+  background:#2563eb;
+  color:white;
+}
+
+.verify-btn{
+  background:#10b981;
+  color:white;
+}
+
+.transfer-btn{
+  background:#22c55e;
+  color:white;
+}
+
+.camera-btn{
+  background:#2563eb;
+  color:white;
+}
+
+.capture-btn{
+  background:#10b981;
+  color:white;
+}
+
+.webcam{
+  width:100%;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+.captured-img{
+  width:100%;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+.balance-box{
+  background:#1a2743;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+.balance-box h3{
+  color:#22c55e;
+  font-size:32px;
+}
+
+@media(max-width:900px){
+
+  .transaction-container{
+    grid-template-columns:1fr;
+  }
+}

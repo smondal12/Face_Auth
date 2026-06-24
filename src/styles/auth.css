@@ -1,0 +1,230 @@
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.home-container {
+
+  width: 100%;
+  height: 100vh;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+
+  width: 120%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.6);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 100px;
+
+  box-sizing: border-box;
+}
+
+.left-section {
+
+  width: 50%;
+
+  color: white;
+}
+
+.left-section h1 {
+
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.left-section p {
+
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.right-section {
+
+  width: 2000px;
+}
+
+.login-card {
+  width: 450px;
+  padding: 40px;
+  
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(12px);
+
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  box-shadow: 0 8px 32px rgb(223, 222, 222);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 32px;
+  margin: 0;
+  color: white;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.login-card input {
+  padding: 14px;
+
+  border: none;
+  outline: none;
+
+  border-radius: 5px;
+
+  font-size: 15px;
+
+  background: rgba(255, 255, 255, 0.429);
+
+  color: white;
+}
+
+.login-card input::placeholder {
+  color: #eff0f3;
+}
+
+.camera-section {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.camera-toggle-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #0f172a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.camera-toggle-btn:hover {
+  background: #1e293b;
+}
+
+.webcam {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.capture-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.capture-btn:hover {
+  background: #1d4ed8;
+}
+
+.preview-section {
+  margin-top: 15px;
+}
+
+.preview-section h4 {
+  margin-bottom: 10px;
+  color: white;
+}
+
+.captured-face {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 2px solid white;
+}
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 16px;
+  color: white;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forgot-password {
+  cursor: pointer;
+  color: #9bd6fb;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.auth-btn {
+  padding: 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background: #1d4ed8;
+}
+
+.switch-auth {
+  text-align: center;
+  color: white;
+}
+
+.switch-link {
+  color: #8fd9ef;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.switch-link:hover {
+  text-decoration: underline;
+}
